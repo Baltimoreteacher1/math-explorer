@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 8 Global Math Explorer: Real-World Exploration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+
+        .quest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .quest-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border-top: 6px solid #667eea;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .quest-card:nth-child(1) { animation-delay: 0.1s; border-top-color: #FF6B6B; }
+        .quest-card:nth-child(2) { animation-delay: 0.2s; border-top-color: #4ECDC4; }
+        .quest-card:nth-child(3) { animation-delay: 0.3s; border-top-color: #FFE66D; }
+        .quest-card:nth-child(4) { animation-delay: 0.4s; border-top-color: #95E1D3; }
+        .quest-card:nth-child(5) { animation-delay: 0.5s; border-top-color: #F38181; }
+        .quest-card:nth-child(6) { animation-delay: 0.6s; border-top-color: #AA96DA; }
+
+        .quest-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .quest-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .quest-card h2 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.6em;
+        }
+
+        .location-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .quest-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .activity-section {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .activity-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .activity-section ol, .activity-section ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .activity-section li {
+            margin-bottom: 8px;
+        }
+
+        .exploration-tools {
+            background: #e8f1ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #2a5298;
+        }
+
+        .exploration-tools h4 {
+            color: #2a5298;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .tool-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tool-link {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #2a5298;
+            font-weight: 500;
+            border-left: 4px solid #2a5298;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .tool-link:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+        }
+
+        .timer {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .response-form {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .response-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 0.95em;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .response-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .math-highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        .badge-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .badge-section h3 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .badge-emoji {
+            font-size: 4em;
+            margin: 15px 0;
+        }
+
+        .tip-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .tip-box strong {
+            color: #1565c0;
+        }
+
+        .checklist {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .checklist ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .checklist li:before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            .quest-grid { grid-template-columns: 1fr; }
+            .button-group { flex-direction: column; }
+            .btn { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Unit 8 Global Math Explorer</h1>
+            <p>Real-World Exploration with Expressions & Equations — 40-45 Minutes</p>
+        </header>
+
+        <div class="timer">
+            ⏱️ Estimated Time: 40-45 minutes | Explore real locations, solve real problems, earn your Global Explorer Badge!
+        </div>
+
+        <div class="tip-box">
+            <strong>📖 HOW TO USE THIS WEBQUEST:</strong>
+            <ol style="margin: 10px 0; padding-left: 20px;">
+                <li>Complete each of the 6 quests in order</li>
+                <li>Click the tool links to visit real websites (Google Maps, Earth, Amazon, etc.)</li>
+                <li>Explore, gather data, and solve math problems</li>
+                <li>Type your responses into the text boxes below each quest</li>
+                <li>Click "Save Response" to store your work</li>
+                <li>Complete all 6 quests to earn your badge</li>
+                <li>Print or download this page to turn in to your teacher</li>
+            </ol>
+        </div>
+
+        <div class="quest-grid">
+            <!-- QUEST 1: GOOGLE MAPS CITY EQUATIONS -->
+            <div class="quest-card">
+                <div class="quest-number">1</div>
+                <h2>📍 City Distance Detective</h2>
+                <span class="location-tag">Google Maps Exploration</span>
+                <p>Use Google Maps to find real distances between cities and solve <span class="math-highlight">distance equations</span>.</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Open Google Maps</strong> at maps.google.com</li>
+                        <li><strong>Search for two cities or landmarks.</strong> Examples:
+                            <br>✓ New York City to Boston
+                            <br>✓ Your city to Disney World
+                            <br>✓ London to Paris
+                            <br>✓ Your home to nearest major city
+                        </li>
+                        <li><strong>Check the distance shown</strong> (in miles)</li>
+                        <li><strong>Write an equation:</strong> If you traveled halfway, how far would that be?
+                            <br>Distance ÷ 2 = halfway distance
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 Example Walkthrough:</h4>
+                    <p><strong>Scenario:</strong> New York City to Boston = 215 miles</p>
+                    <p><strong>Equation:</strong> Distance ÷ 2 = halfway point</p>
+                    <p><strong>Solution:</strong> 215 ÷ 2 = 107.5 miles</p>
+                    <p><strong>Meaning:</strong> The halfway point is 107.5 miles from each city</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://maps.google.com" target="_blank" class="tool-link">🗺️ Google Maps (Type two locations, distance shows automatically)</a>
+                        <a href="https://www.distance.to/" target="_blank" class="tool-link">📏 Distance.to Alternative Tool</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>What two places did you compare? Write your equation and solution:</strong></label>
+                    <textarea id="quest1-response" placeholder="Example: NYC to Boston = 215 miles. Equation: 215 ÷ 2 = ? Solution: 107.5 miles (halfway point)"></textarea>
+                    <button class="btn btn-secondary" onclick="saveResponse('quest1')">Save Response</button>
+                    <div class="success-message" id="quest1-success">✓ Response saved!</div>
+                </div>
+
+                <div class="activity-section" style="background: #fff0f5; border-left: 4px solid #e74c3c;">
+                    <h4>⚡ Go Deeper (Challenge):</h4>
+                    <p>What if you traveled the distance at different speeds? How would the TIME change? (Hint: faster speed = shorter time)</p>
+                </div>
+            </div>
+
+            <!-- QUEST 2: GOOGLE EARTH ELEVATION INEQUALITIES -->
+            <div class="quest-card">
+                <div class="quest-number">2</div>
+                <h2>⛰️ Mountain Altitude Explorer</h2>
+                <span class="location-tag">Google Earth Exploration</span>
+                <p>Explore mountains and elevation data on Google Earth. Use <span class="math-highlight">inequalities</span> to compare altitudes.</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Open Google Earth</strong> at earth.google.com</li>
+                        <li><strong>Search for and find elevations of 3 locations.</strong> Examples:
+                            <br>✓ Mount Everest (29,032 ft)
+                            <br>✓ Mount Denali in Alaska (20,310 ft)
+                            <br>✓ Your hometown elevation
+                            <br>✓ A mountain near you
+                            <br>✓ Death Valley (lowest point in USA: -282 ft)
+                        </li>
+                        <li><strong>Look at the elevation number</strong> shown at the bottom of the screen</li>
+                        <li><strong>Write inequalities comparing them</strong> using <, >, ≤, or ≥</li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 Example Walkthrough:</h4>
+                    <p><strong>Elevations found:</strong></p>
+                    <p>Mount Everest = 29,032 ft</p>
+                    <p>My hometown = 500 ft</p>
+                    <p>Death Valley = -282 ft</p>
+                    <p><strong>Inequalities written:</strong></p>
+                    <p>29,032 > 500 (Everest is higher than my hometown)</p>
+                    <p>500 > -282 (My hometown is higher than Death Valley)</p>
+                    <p>-282 < 0 < 500 (Valley is below sea level, hometown is above)</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://earth.google.com/" target="_blank" class="tool-link">🌎 Google Earth (Search location, elevation shows at bottom)</a>
+                        <a href="https://www.usgs.gov/faqs/what-elevation-my-area" target="_blank" class="tool-link">📊 USGS Elevation Finder (Backup)</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>What 3 elevations did you find? Write 3 inequality statements comparing them:</strong></label>
+                    <textarea id="quest2-response" placeholder="Example: Mount Everest = 29,032 ft, My city = 500 ft, Death Valley = -282 ft. Inequalities: 29,032 > 500 > -282  OR  29,032 > 500 and 500 > -282"></textarea>
+                    <button class="btn btn-secondary" onclick="saveResponse('quest2')">Save Response</button>
+                    <div class="success-message" id="quest2-success">✓ Response saved!</div>
+                </div>
+
+                <div class="activity-section" style="background: #fff0f5; border-left: 4px solid #e74c3c;">
+                    <h4>⚡ Go Deeper (Challenge):</h4>
+                    <p>Can you write a COMPOUND inequality? (Example: "My city is higher than Death Valley BUT lower than Everest" = -282 < 500 < 29,032)</p>
+                </div>
+            </div>
+
+            <!-- BONUS: INTERACTIVE NUMBER LINE EXPLORER -->
+            <div class="quest-card">
+                <div class="quest-number">2.5</div>
+                <h2>📏 Interactive Number Line Explorer</h2>
+                <span class="location-tag">Visual Inequality Tool</span>
+                <p>See number lines come ALIVE! Plot inequalities visually and understand <span class="math-highlight">open circles vs. closed circles</span>.</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Go to Desmos Number Line Tool</strong> (link below)</li>
+                        <li><strong>Type in these inequalities ONE AT A TIME:</strong>
+                            <br>✓ x > 3
+                            <br>✓ x ≤ 5
+                            <br>✓ x < -2
+                            <br>✓ x ≥ 0
+                        </li>
+                        <li><strong>Watch what happens on the number line</strong></li>
+                        <li><strong>Notice the circles:</strong> Where is it open? Where is it closed?</li>
+                        <li><strong>Notice the arrows:</strong> Which direction does the shading go?</li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 What to Look For:</h4>
+                    <p><strong>Open Circle (○):</strong> Used for < and > (the number is NOT included)</p>
+                    <p><strong>Closed Circle (●):</strong> Used for ≤ and ≥ (the number IS included)</p>
+                    <p><strong>The Arrow/Shading:</strong> Shows ALL the numbers that work</p>
+                    <p><strong>Examples:</strong></p>
+                    <p>x > 3 means "all numbers bigger than 3" → open circle at 3, arrow going RIGHT</p>
+                    <p>x ≤ 5 means "5 and all numbers smaller" → closed circle at 5, arrow going LEFT</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://www.desmos.com/algebra/inequalities" target="_blank" class="tool-link">📈 Desmos Inequality Grapher (Visual & interactive)</a>
+                        <a href="https://www.geogebra.org/graphing" target="_blank" class="tool-link">🎨 GeoGebra (Drag to explore)</a>
+                        <a href="https://www.wolframalpha.com/" target="_blank" class="tool-link">🔍 Wolfram Alpha (Type inequality, see number line)</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>Try 4 inequalities on the number line tool. What patterns did you notice about open vs. closed circles?</strong></label>
+                    <textarea id="quest2b-response" placeholder="Example: When I typed x > 3, there was an OPEN circle at 3 (not filled in) and the line went RIGHT. When I typed x ≤ 5, there was a CLOSED circle at 5 (filled in) and the line went LEFT. I noticed: > and < always get open circles because you don't include that number. ≤ and ≥ get closed circles because you DO include that number."></textarea>
+                    <button class="btn btn-secondary" onclick="saveResponse('quest2b')">Save Response</button>
+                    <div class="success-message" id="quest2b-success">✓ Response saved!</div>
+                </div>
+            </div>
+            <div class="quest-card">
+                <div class="quest-number">3</div>
+                <h2>⚖️ Equation Balance Scale</h2>
+                <span class="location-tag">Interactive Visual Equation Tool</span>
+                <p>Visualize equations as a balance scale. Move items to keep both sides balanced and solve for <span class="math-highlight">x</span>!</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Go to Mathway or Symbolab</strong> (links below)</li>
+                        <li><strong>You'll see visual equation solvers</strong> that show each step with pictures/diagrams</li>
+                        <li><strong>Enter one of these equations:</strong>
+                            <br>✓ x + 5 = 12
+                            <br>✓ 3x = 21
+                            <br>✓ x - 8 = 4
+                        </li>
+                        <li><strong>Watch the visual steps</strong> to understand HOW the equation balances</li>
+                        <li><strong>Try 2-3 different equations</strong> and watch how the balance scale changes</li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 What You'll See:</h4>
+                    <p><strong>Visual Balance Scale:</strong> The equation shows both sides balanced</p>
+                    <p><strong>Step-by-step moves:</strong> Watch as numbers move to keep the scale even</p>
+                    <p><strong>Final solution:</strong> See exactly what x equals</p>
+                    <p><strong>Why it works:</strong> Visual models show you UNDERSTAND, not just memorize</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://www.mathway.com/Algebra" target="_blank" class="tool-link">⚖️ Mathway (Enter equation, see visual steps)</a>
+                        <a href="https://www.symbolab.com/" target="_blank" class="tool-link">🔢 Symbolab (Step-by-step solver with visuals)</a>
+                        <a href="https://www.desmos.com/algebra/solutions" target="_blank" class="tool-link">📐 Desmos Algebra Solver</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>Which equation did you solve? Describe what the balance scale showed you at each step:</strong></label>
+                    <textarea id="quest3-response" placeholder="Example: I solved 2x + 3 = 9 on Mathway. First, the scale showed 2x on one side and 9 on the other. Then it subtracted 3 from both sides to keep it balanced. Finally, it divided both sides by 2 to get x = 3. The visual made me understand WHY we do the same thing to both sides."></textarea>
+                    <button class="btn btn-secondary" onclick="saveResponse('quest3')">Save Response</button>
+                    <div class="success-message" id="quest3-success">✓ Response saved!</div>
+                </div>
+            </div>
+
+            <!-- QUEST 4: REAL ESTATE & PRICING VARIABLES -->
+            <div class="quest-card">
+                <div class="quest-number">4</div>
+                <h2>🏠 Real Estate Equations</h2>
+                <span class="location-tag">Zillow / Real Estate Exploration</span>
+                <p>Find house prices and use <span class="math-highlight">expressions</span> to calculate real estate costs.</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Go to Zillow.com</strong> and search for homes in your area or a city you choose</li>
+                        <li><strong>Find TWO different houses</strong> and record:
+                            <br>✓ Total Price
+                            <br>✓ Square Footage (listed as "sqft")
+                        </li>
+                        <li><strong>Calculate the cost per square foot</strong> using this equation:
+                            <br>Cost per sq ft = Total Price ÷ Square Footage
+                        </li>
+                        <li><strong>Compare:</strong> Which house costs MORE per square foot?</li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 Example Walkthrough:</h4>
+                    <p><strong>House A:</strong> Price = $300,000 | Square Footage = 2,000 sq ft</p>
+                    <p><strong>Equation:</strong> $300,000 ÷ 2,000 = $150 per sq ft</p>
+                    <p></p>
+                    <p><strong>House B:</strong> Price = $280,000 | Square Footage = 2,200 sq ft</p>
+                    <p><strong>Equation:</strong> $280,000 ÷ 2,200 = $127.27 per sq ft</p>
+                    <p></p>
+                    <p><strong>Comparison:</strong> House A costs $150/sq ft and House B costs $127/sq ft</p>
+                    <p><strong>Answer:</strong> House A is MORE expensive per square foot, even though it costs more overall!</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://www.zillow.com/" target="_blank" class="tool-link">🏡 Zillow (Search your city, find price & sq ft)</a>
+                        <a href="https://www.redfin.com/" target="_blank" class="tool-link">🔴 Redfin (Alternative)</a>
+                        <a href="https://www.calculator.net/" target="_blank" class="tool-link">🧮 Calculator (For division)</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>Compare your two houses. Show your calculations for cost per square foot:</strong></label>
+                    <textarea id="quest4-response" placeholder="Example: House A: $300,000 ÷ 2,000 sq ft = $150/sq ft. House B: $280,000 ÷ 2,200 sq ft = $127/sq ft. House A is more expensive per sq ft even though it costs more overall."></textarea>
+                    <button class="btn btn-secondary" onclick="saveResponse('quest4')">Save Response</button>
+                    <div class="success-message" id="quest4-success">✓ Response saved!</div>
+                </div>
+
+                <div class="activity-section" style="background: #fff0f5; border-left: 4px solid #e74c3c;">
+                    <h4>⚡ Go Deeper (Challenge):</h4>
+                    <p>Can you PREDICT the price of a 3,000 sq ft house using your cost per sq ft average? (Hint: Multiply 3,000 × your average cost per sq ft)</p>
+                </div>
+            </div>
+
+            <!-- QUEST 5: WEATHER DATA INEQUALITIES -->
+            <div class="quest-card">
+                <div class="quest-number">5</div>
+                <h2>🌡️ Temperature Data Challenge</h2>
+                <span class="location-tag">Weather Data & Inequalities</span>
+                <p>Explore global temperature data and write <span class="math-highlight">inequalities</span> about climate.</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Go to Weather.com</strong> and check current temperatures</li>
+                        <li><strong>Find temperatures in 3 different cities.</strong> Examples:
+                            <br>✓ Your city and two other US cities
+                            <br>✓ Miami, Chicago, Seattle
+                            <br>✓ NYC, Los Angeles, Phoenix
+                            <br>✓ Mix of hot and cold places
+                        </li>
+                        <li><strong>Record the temperature</strong> for each city in Fahrenheit</li>
+                        <li><strong>Write inequality statements</strong> comparing temperatures using <, >, ≤, ≥, or =</li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 Example Walkthrough:</h4>
+                    <p><strong>Cities and temperatures found:</strong></p>
+                    <p>Miami = 78°F</p>
+                    <p>Chicago = 45°F</p>
+                    <p>Seattle = 52°F</p>
+                    <p></p>
+                    <p><strong>Inequality statements written:</strong></p>
+                    <p>78 > 52 > 45 (Miami is warmest, Chicago is coolest)</p>
+                    <p>45 < 52 < 78 (Same comparison, different direction)</p>
+                    <p>78 ≥ 60 (Miami's temp is at least 60°F) ✓</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://weather.com/" target="_blank" class="tool-link">🌤️ Weather.com (Search any city, temperature displays)</a>
+                        <a href="https://www.timeanddate.com/weather/" target="_blank" class="tool-link">🌍 Time & Date Weather (Alternative)</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>What 3 cities did you check? Write 3 inequality statements comparing their temperatures:</strong></label>
+                    <textarea id="quest5-response" placeholder="Example: Miami = 78°F, Chicago = 45°F, Seattle = 52°F. Inequalities: 78 > 52 > 45  OR  45 < 52 < 78  OR  78 is warmer than 52"></textarea>
+                    <button class="btn btn-secondary" onclick="saveResponse('quest5')">Save Response</button>
+                    <div class="success-message" id="quest5-success">✓ Response saved!</div>
+                </div>
+
+                <div class="activity-section" style="background: #fff0f5; border-left: 4px solid #e74c3c;">
+                    <h4>⚡ Go Deeper (Challenge):</h4>
+                    <p>If the SAFE temperature for food is between 41°F and 135°F, which of your cities' temperatures fall in that range? Write it as a compound inequality: 41 < T < 135</p>
+                </div>
+            </div>
+
+            <!-- QUEST 6: FINAL CHALLENGE - BUDGET PLANNING -->
+            <div class="quest-card">
+                <div class="quest-number">6</div>
+                <h2>💰 Budget Constraint Challenge</h2>
+                <span class="location-tag">Amazon / Pricing Explorer</span>
+                <p>Plan a real-world budget using <span class="math-highlight">equations and inequalities</span>.</p>
+
+                <div class="activity-section">
+                    <h4>📋 Clear Instructions:</h4>
+                    <ol>
+                        <li><strong>Your budget:</strong> You have exactly $100 to spend</li>
+                        <li><strong>Go to Amazon.com</strong> and find 4-5 items you'd like to buy</li>
+                        <li><strong>Record the price</strong> of each item</li>
+                        <li><strong>Write a budget equation:</strong>
+                            <br>Total cost = Item 1 + Item 2 + Item 3 + ...
+                        </li>
+                        <li><strong>Determine if your items fit the constraint:</strong>
+                            <br>Total cost must be ≤ $100
+                        </li>
+                        <li><strong>If over budget:</strong> Remove items until you're at or under $100</li>
+                    </ol>
+                </div>
+
+                <div class="activity-section" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                    <h4>💡 Example Walkthrough:</h4>
+                    <p><strong>Items found on Amazon:</strong></p>
+                    <p>Wireless Headphones = $29.99</p>
+                    <p>Phone Case = $12.50</p>
+                    <p>USB-C Cable = $8.99</p>
+                    <p>Phone Stand = $15.99</p>
+                    <p></p>
+                    <p><strong>Budget equation:</strong></p>
+                    <p>$29.99 + $12.50 + $8.99 + $15.99 = $67.47</p>
+                    <p></p>
+                    <p><strong>Check constraint:</strong></p>
+                    <p>$67.47 ≤ $100? YES! ✓</p>
+                    <p>Money left: $100 - $67.47 = $32.53</p>
+                    <p></p>
+                    <p><strong>Decision:</strong> I can afford all 4 items and have money left over for tax or another item!</p>
+                </div>
+
+                <div class="exploration-tools">
+                    <h4>🛠️ Tools You'll Use:</h4>
+                    <div class="tool-links">
+                        <a href="https://www.amazon.com/" target="_blank" class="tool-link">🛒 Amazon Shopping (Find prices, add to list)</a>
+                        <a href="https://www.calculator.net/" target="_blank" class="tool-link">🧮 Calculator.net (For adding multiple prices)</a>
+                    </div>
+                </div>
+
+                <div class="response-form">
+                    <label><strong>Final Challenge: List your items and prices. Show your budget equation and explain if you fit the $100 budget:</strong></label>
+                    <textarea id="quest6-response" placeholder="Example: Item 1: Headphones $29.99 + Item 2: Phone Case $12.50 + Item 3: Cable $8.99 + Item 4: Stand $15.99 = $67.47. Is $67.47 ≤ $100? YES! I can afford all items with $32.53 left over."></textarea>
+                    <button class="btn btn-primary" onclick="completeQuest()">🏆 Complete Quest & Get Badge!</button>
+                    <div class="success-message" id="quest6-success">✓ Congratulations! You've earned your Global Explorer Badge!</div>
+                </div>
+
+                <div class="activity-section" style="background: #fff0f5; border-left: 4px solid #e74c3c;">
+                    <h4>⚡ Go Deeper (Challenge):</h4>
+                    <p>If you add TWO more items, will you still fit in budget? Write a NEW equation showing if your total ≤ $100</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🌍 Unit 8: Global Math Explorer | Designed for 6th Grade Mathematics</p>
+            <p>Complete all explorations to earn your Global Math Explorer Badge! 🏆</p>
+            <p style="font-size: 0.9em; margin-top: 20px; opacity: 0.8;">📋 Remember to download or print your responses and turn them in to your teacher!</p>
+        </footer>
+    </div>
+
+    <script>
+        function saveResponse(questId) {
+            const textarea = document.getElementById(`${questId}-response`);
+            const successMsg = document.getElementById(`${questId}-success`);
+            
+            if (textarea.value.trim() === '') {
+                alert('Please write a response before saving!');
+                return;
+            }
+            
+            localStorage.setItem(`${questId}-response`, textarea.value);
+            successMsg.style.display = 'block';
+            setTimeout(() => { successMsg.style.display = 'none'; }, 3000);
+        }
+
+        function completeQuest() {
+            const quest6Response = document.getElementById('quest6-response');
+            
+            if (quest6Response.value.trim() === '') {
+                alert('Please complete your final challenge!');
+                return;
+            }
+            
+            localStorage.setItem('quest6-response', quest6Response.value);
+            document.getElementById('quest6-success').style.display = 'block';
+            
+            setTimeout(() => {
+                alert('🏆 Congratulations, Global Math Explorer!\n\nYou have completed Unit 8 Global Math Quest!\n\nYour exploration responses have been saved. Download or print this page and turn it in to your teacher!');
+            }, 500);
+        }
+
+        window.addEventListener('load', () => {
+            for (let i = 1; i <= 6; i++) {
+                const questId = `quest${i}`;
+                const saved = localStorage.getItem(`${questId}-response`);
+                if (saved) {
+                    document.getElementById(`${questId}-response`).value = saved;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
